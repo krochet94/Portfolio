@@ -415,6 +415,16 @@ button:focus {
   transition: opacity 0.25s ease-in;
 }
 
+.project-image-wrapper {
+  height: 260px;
+  overflow: hidden;
+}
+
+.project-image {
+  height: 100%;
+  object-fit: contain;
+}
+
 .image-hidden {
   opacity: 0;
 }

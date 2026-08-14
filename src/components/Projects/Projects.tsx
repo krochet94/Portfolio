@@ -36,7 +36,7 @@ function Projects() {
           </Col>
 
           {content.projects.map((project) => (
-            <Col lg={6} className="project-card" key={`${project.title}-${project.ghLink}`}>
+            <Col lg={6} className="project-card d-flex" key={`${project.title}-${project.ghLink}`}>
               <ProjectCard
                 imgPath={project.imgPath}
                 isBlog={project.isBlog}
