@@ -1,6 +1,6 @@
 # STATUS: Portfolio
 
-Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2026-12-25 with the new quiet CV). `master` = `revamp` = origin at 2bc239f.
+Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2026-12-25 with Venzync + demo logins, bundle index-C19DdZAz.js). `master` = `revamp` = origin.
 
 ## Done: v2 rebuild, old Krochet theme + new content (Carl approved demo v2 on 2026-12-25)
 - Old look is back: Raleway, the steel-blue → navy gradient (#608ea3 → #042f48), #09415a cards with a white border, the "Krochet" logo in the navbar. The navbar is clear at the top and turns into a teal gradient with a white glow once you scroll.
@@ -39,7 +39,7 @@ Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2
 ## Next up
 1. Done 2026-12-25: PhoneAlone demo login added (`demo@phonealone.test`, guards live in PhoneAlone: locked profile/password, private reviews, hourly reset, checkout off).
 2. CoreLIS public login: only after the 5 prerequisites in the plan (B4). Until then none.
-3. Push + deploy this work (Carl's OK).
+3. Done 2026-12-25: pushed and deployed.
 4. Optional, needs Carl's OK: scrub the old JSON from project_config git history (force-push).
 
 ## Notes
