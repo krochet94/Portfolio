@@ -28,10 +28,10 @@ Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Live.** `revamp` 
   - desktop 1024 and mobile 375, no horizontal overflow
   - hotspots, tags → Skills, filters, accordion, highlights, form errors, cert links, mobile menu
 - Cleanup 2026-12-25: `design/demo/` and `package-lock.backup.json` deleted; build still passes.
+- Served CV replaced 2026-12-25 with the quiet CV from job-hunt `output/quiet/` (has the 3 freeCodeCamp certificate links).
 
 ## Next up
-1. Optional: the served CV (`public/Carl-Aragoncillo-Resume.pdf`) has no certificate links. The job-hunt sessions were told; replace the PDF and run `npm run deploy` again once they render a new one.
-2. Optional: the `project_config` repo still holds the old content JSON and the old-CV Drive link.
+1. Optional: the `project_config` repo still holds the old content JSON and the old-CV Drive link.
 
 ## Notes
 - Tailwind 4 has a `collapse` utility (visibility: collapse), so the accordion class is `expand`. Don't rename it back.
