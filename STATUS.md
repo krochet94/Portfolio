@@ -1,9 +1,9 @@
 # Status — Portfolio   (updated 2026-12-25)
 
-**Live:** https://krochet94.github.io/Portfolio/ (bundle `index-C19DdZAz.js`, deployed 2026-12-25 with Venzync + demo logins). Branch `revamp`; origin `master` = `revamp` at 50dce67. Local is ahead by bfd7af8 (plan) and cb581d2 (cards), **not pushed or deployed**.
+**Live:** https://krochet94.github.io/Portfolio/ (bundle `index-BvL4W5g4.js`, deployed 2026-12-25 with even cards). Branch `revamp`; origin `master` = `revamp`, all pushed.
 
 ## Done recently
-- **Even project cards (cb581d2, local):** 4 projects in a 2 × 2 grid (`.projects-grid` in `src/style.css`), equal-height rows, tags/buttons/demo box in a bottom `.pfoot` wrapper (`src/components/Sections.tsx`). Venzync text trimmed. Checked at 1280/1024/768/375: no overflow, footers aligned.
+- **Even project cards (cb581d2, live):** 4 projects in a 2 × 2 grid (`.projects-grid` in `src/style.css`), equal-height rows, tags/buttons/demo box in a bottom `.pfoot` wrapper (`src/components/Sections.tsx`). Venzync text trimmed. Checked at 1280/1024/768/375: no overflow, footers aligned.
 - **Demo logins (live):** `DemoLogin` block (`src/components/DemoLogin.tsx`), driven by optional `Project.demo` in `src/content.ts`.
   - PhoneAlone: `demo@phonealone.test` / `demo12345` (ASCII @, verified in src, dist and live). Guards live in the PhoneAlone repo: profile/password locked, reviews private, hourly reset, checkout off.
   - Venzync: `demo.owner` / `demo-owner`, `demo.manager` / `demo-manager`. Sandboxed: data stays in each visitor's browser.
@@ -18,20 +18,19 @@
   - Its plan (4 phases, ~3–3.5 h) is **waiting for Carl's OK** in that session.
 
 ## Next up
-1. Carl's OK → push `revamp` + `revamp:master`, then `npm run deploy` (gh-pages; predeploy builds and runs the guard). Then confirm the live bundle name matches `dist/assets/index-*.js`.
-2. When the CoreLIS demo is live, update the CoreLIS entry in `src/content.ts`:
+1. When the CoreLIS demo is live, update the CoreLIS entry in `src/content.ts`:
    - `links: [{ label: "Live demo", url: "https://corelis-demo.pages.dev" }]` (this makes the badge Live)
    - remove `demoOnRequest`
    - add `demo` with 4 accounts: `demo.owner`/`demo-owner`, `demo.front`/`demo-front`, `demo.medtech`/`demo-medtech`, `demo.patho`/`demo-patho`
    - note: "Made-up lab data that stays in your browser. Press Reset demo to start over."
    - Use the exact values the corelis-demo session reports. Add a row to the table in `docs/plans/corelis-and-demo-logins.md`. Build, check layout, commit, deploy on Carl's OK.
-3. Optional, needs Carl's OK: scrub the old JSON from project_config git history (force-push).
+2. Optional, needs Carl's OK: scrub the old JSON from project_config git history (force-push).
 
 ## Blockers / waiting on owner
-- OK to push and deploy cb581d2.
 - OK for the corelis-demo plan (answer in that session).
 
 ## Decisions to remember
+- Deploy: push `revamp` + `revamp:master`, then `npm run deploy` (gh-pages; predeploy builds + guard); confirm live bundle name = `dist/assets/index-*.js`.
 - Demo logins: only dedicated least-privilege accounts with a lock + reset. An owner/admin account only when the whole demo is a throwaway sandbox (Venzync, CoreLIS demo). Never real passwords or data. GitHub Pages and git history are public forever.
 - Quiet wording: no employer names besides Candor Medical, no user counts, no real store/client names (no "Venuz", "Papot"), no AI-building claims. Only claims the code shows. Carl skipped "running in a real pharmacy".
 - Desk hotspots: `hot_<id>` empties in `desk.py` map through `deskHotspots` in `content.ts`. Rebuild with `"/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python design/blender/desk.py`.
