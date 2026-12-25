@@ -43,9 +43,9 @@ export default function DemoLogin({ id, demo }: { id: string; demo: Demo }) {
         <div>
           <div className="demo-card">
             {demo.accounts.map((a) => (
-              <div key={a.email} className="demo-acct">
+              <div key={a.signIn} className="demo-acct">
                 <b>{a.role}</b>
-                <CopyField label="Email" value={a.email} />
+                <CopyField label="Sign-in" value={a.signIn} />
                 <CopyField label="Password" value={a.password} />
               </div>
             ))}

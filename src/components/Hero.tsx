@@ -110,7 +110,7 @@ export default function Hero() {
           {/* Blender poster shows instantly; the live 3D desk fades in over it */}
           <img
             src={site.poster}
-            alt="Carl's desk, modelled in Blender: a laptop, a phone on a stand, lab test tubes, lesson-plan books and a mug"
+            alt="Carl's desk, modelled in Blender: a laptop, a phone on a stand, lab test tubes, a pill bottle, lesson-plan books and a mug"
             className="poster"
             style={{ opacity: ready ? 0 : 1 }}
             fetchPriority="high"

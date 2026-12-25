@@ -8,7 +8,7 @@ Writes:
 
 Clickable groups are empties named hot_<id>; the site maps each id to a section:
   hot_phonealone -> PhoneAlone, hot_corelis -> CoreLIS, hot_teachsmart -> TeachSmartSolution,
-  hot_laptop -> Experience, hot_mug -> Contact.
+  hot_venzync -> Venzync, hot_laptop -> Experience, hot_mug -> Contact.
 """
 import bpy, math, os
 
@@ -25,6 +25,8 @@ TEAL = (0.176, 0.831, 0.749)
 AMBER = (0.961, 0.620, 0.043)
 CORAL = (0.984, 0.443, 0.522)
 VIOLET = (0.545, 0.475, 0.957)
+LAVENDER = (0.722, 0.651, 0.890)  # #b8a6e3, Venzync's main colour (dark mode)
+PLUM = (0.369, 0.310, 0.549)      # #5e4f8c, Venzync's main colour (light mode)
 PAPER = (0.92, 0.90, 0.85)
 STEEL = (0.55, 0.58, 0.66)
 DARK = (0.06, 0.07, 0.10)
@@ -189,6 +191,29 @@ for i in range(3):
 cyl("ts_pencil", 0.025, 0.8, (0.05, -0.45, 0.03), mat("pencil", AMBER, 0.5), ts, verts=6,
     rot=(0, math.radians(90), math.radians(20)))
 
+# ---------- pharmacy shelf items (Venzync) ----------
+vz = group("hot_venzync", (-1.25, -1.2, 0))
+vz.rotation_euler = (0, 0, math.radians(-10))
+white = mat("bottle", (0.95, 0.95, 0.97), 0.3)
+cyl("vz_bottle", 0.17, 0.5, (0.12, 0.08, 0.25), white, vz, verts=40, bevel=0.01)
+cyl("vz_cap", 0.18, 0.12, (0.12, 0.08, 0.56), mat("vzcap", LAVENDER, 0.4), vz, verts=40, bevel=0.01)
+cyl("vz_label", 0.172, 0.22, (0.12, 0.08, 0.24), mat("vzlabel", PLUM, 0.5, emit=0.4), vz, verts=40)
+# blister pack lying flat in front: foil card + two rows of bubbles
+box("vz_blister", (0.5, 0.3, 0.015), (-0.32, -0.12, 0.008), mat("foil", (0.78, 0.8, 0.84), 0.25, 0.7), vz,
+    rot=(0, 0, math.radians(12)))
+for i in range(4):
+    for j in range(2):
+        x = -0.48 + i * 0.105
+        y = -0.18 + j * 0.11
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=0.035, location=(x, y, 0.018), segments=16, ring_count=8)
+        o = bpy.context.object
+        o.name = f"vz_pill{i}{j}"
+        o.scale = (1, 1, 0.55)
+        finish(o, mat("pill", LAVENDER, 0.3, emit=0.6), vz, smooth=True)
+# small medicine box behind the bottle
+box("vz_box", (0.32, 0.18, 0.4), (-0.28, 0.24, 0.2), mat("vzbox", PAPER, 0.7), vz, bevel=0.01)
+box("vz_box_band", (0.322, 0.182, 0.08), (-0.28, 0.24, 0.28), mat("vzband", LAVENDER, 0.5, emit=0.3), vz)
+
 # ---------- mug (Contact) ----------
 mug = group("hot_mug", (-1.55, 1.15, 0))
 cer = mat("mug", TEAL, 0.35)
@@ -263,6 +288,7 @@ scene.render.film_transparent = False  # covers keep the navy backdrop
 COVERS = {
     "corelis": ((-2.35, -0.2, 0.35), (-1.1, -2.6, 1.55)),
     "teachsmart": ((1.65, 1.05, 0.3), (2.6, -0.9, 1.7)),
+    "venzync": ((-1.25, -1.2, 0.25), (0.0, -3.5, 1.35)),
 
 }
 scene.render.resolution_x = 960

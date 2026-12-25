@@ -34,6 +34,8 @@ Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2
 
 - CoreLIS card + demo-login groundwork 2026-12-25 (plan `docs/plans/corelis-and-demo-logins.md`, Carl OK'd minus PhoneAlone): 2 new CoreLIS highlights, "live demo on request" → Contact; `DemoLogin` block (`src/components/DemoLogin.tsx`, driven by `Project.demo` in content.ts, no entries yet); `scripts/check-public.mjs` runs after every build and fails on linkedin.com, vitura/canview, or admin/owner/qa-test emails. Not pushed or deployed.
 
+- Venzync card 2026-12-25: second in Projects, live demo https://venzync-demo.web.app with both demo sign-ins (sandboxed, data stays in the visitor's browser). New desk object `hot_venzync` (pill bottle + blister pack, Venzync lavender) in `desk.py`; `desk.glb`, poster and all covers re-rendered (+`cover-venzync.webp`). Real store names never appear. Not pushed or deployed.
+
 ## Next up
 1. PhoneAlone demo login: waits for the PhoneAlone guards (demo-account lock + nightly reset) to be deployed, then Carl creates `demo@phonealone.test` and the entry goes in `projects[0].demo`. Never admin1/customer1.
 2. CoreLIS public login: only after the 5 prerequisites in the plan (B4). Until then none.

@@ -98,7 +98,7 @@ export const experience: Role[] = [
   },
 ];
 
-export type ProjectId = "phonealone" | "corelis" | "teachsmart";
+export type ProjectId = "phonealone" | "venzync" | "corelis" | "teachsmart";
 
 export interface Project {
   id: ProjectId;
@@ -116,12 +116,12 @@ export interface Project {
   /**
    * Public demo login. Anything here is public forever (GitHub Pages + git history).
    * Only dedicated, least-privilege demo accounts that have a lock and a reset.
-   * Never admin/owner, never a real password. See docs/plans/corelis-and-demo-logins.md.
+   * Never admin/owner (unless the whole demo is a throwaway sandbox), never a real password. See docs/plans/corelis-and-demo-logins.md.
    */
   demo?: DemoLogin;
 }
 export interface DemoLogin {
-  accounts: { role: string; email: string; password: string }[];
+  accounts: { role: string; signIn: string; password: string }[];
   notes: string[];
 }
 
@@ -147,6 +147,34 @@ export const projects: Project[] = [
       { label: "Live site", url: "https://phonealone.web.app" },
       { label: "Code", url: "https://github.com/krochet94/Phone_Alone" },
     ],
+  },
+  {
+    id: "venzync",
+    title: "Venzync",
+    tagline: "Offline-first sales and stock system for small pharmacies",
+    dates: "Nov 2026 – Present",
+    cover: `${base}img/cover-venzync.webp`,
+    accent: "#b8a6e3",
+    description:
+      "A sales and stock system for small pharmacies that also runs separate bills-payment and e-wallet businesses. The store manager sells, takes deliveries and counts stock; the owner watches from the web through a dashboard, a needs-attention feed, reports and an activity log, so the store never waits on an approval. One codebase ships an offline-first Windows app and a web build.",
+    highlights: [
+      "Works offline on a local SQLite database and syncs through PowerSync and Supabase.",
+      "Stock changes only through a ledger; money is stored as integer centavos.",
+      "Keyboard-only point of sale; no hard deletes, and sensitive actions are logged and flagged after the fact.",
+      "A signed, portable Windows app that updates itself and keeps the previous version.",
+      "The public demo runs fully in the browser on generated data: no server, no real records.",
+    ],
+    stack: ["React 19", "TypeScript", "TanStack Router", "Tailwind CSS 4", "Electron", "Supabase", "PowerSync", "Drizzle ORM", "Vitest"],
+    links: [{ label: "Live demo", url: "https://venzync-demo.web.app" }],
+    // Sandboxed demo: data lives only in each visitor's browser, with a reset button,
+    // so the owner role is safe to publish. The demo's own sign-in page shows these too.
+    demo: {
+      accounts: [
+        { role: "Owner (sees everything)", signIn: "demo.owner", password: "demo-owner" },
+        { role: "Manager (daily work)", signIn: "demo.manager", password: "demo-manager" },
+      ],
+      notes: ["Fake data that stays in your browser: each visitor gets a private copy. Press Reset demo to start over."],
+    },
   },
   {
     id: "corelis",
@@ -223,5 +251,6 @@ export const deskHotspots: Record<string, { label: string; target: string }> = {
   phonealone: { label: "PhoneAlone", target: "project-phonealone" },
   corelis: { label: "CoreLIS", target: "project-corelis" },
   teachsmart: { label: "TeachSmartSolution", target: "project-teachsmart" },
+  venzync: { label: "Venzync", target: "project-venzync" },
   mug: { label: "Contact", target: "contact" },
 };
