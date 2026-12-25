@@ -1,6 +1,6 @@
 # STATUS: Portfolio
 
-Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2026-12-25 with the new quiet CV). `master` = `revamp` = origin at 1262b9f.
+Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2026-12-25 with the new quiet CV). `master` = `revamp` = origin at 2bc239f.
 
 ## Done: v2 rebuild, old Krochet theme + new content (Carl approved demo v2 on 2026-12-25)
 - Old look is back: Raleway, the steel-blue → navy gradient (#608ea3 → #042f48), #09415a cards with a white border, the "Krochet" logo in the navbar. The navbar is clear at the top and turns into a teal gradient with a white glow once you scroll.
@@ -30,8 +30,10 @@ Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2
 - Cleanup 2026-12-25: `design/demo/` and `package-lock.backup.json` deleted; build still passes.
 - Served CV replaced 2026-12-25 with the quiet CV from job-hunt `output/quiet/` (has the 3 freeCodeCamp certificate links).
 
+- `project_config` cleanup 2026-12-25 (pushed, 0d2acd7): old `portfolio-content.json` and `images/portfolio_*` deleted. The 1medph files stay because 1medph-public-web fetches them, so don't make that repo private. Carl replaced the Drive CV file (id `1l1CkRoQ…`) with the new CV.
+
 ## Next up
-1. Optional: the `project_config` repo still holds the old content JSON and the old-CV Drive link.
+1. Nothing required. Optional, needs Carl's OK: scrub the old JSON from project_config git history (force-push).
 
 ## Notes
 - History rewritten 2026-12-25: the Co-Authored-By Claude lines were removed from the last 5 commits and force-pushed. Commits use krochet94 only, with no attribution lines.
