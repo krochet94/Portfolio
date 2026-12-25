@@ -1,51 +1,41 @@
-# STATUS: Portfolio
+# Status — Portfolio   (updated 2026-12-25)
 
-Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2026-12-25 with Venzync + demo logins, bundle index-C19DdZAz.js). `master` = `revamp` = origin.
+**Live:** https://krochet94.github.io/Portfolio/ (bundle `index-C19DdZAz.js`, deployed 2026-12-25 with Venzync + demo logins). Branch `revamp`; origin `master` = `revamp` at 50dce67. Local is ahead by bfd7af8 (plan) and cb581d2 (cards), **not pushed or deployed**.
 
-## Done: v2 rebuild, old Krochet theme + new content (Carl approved demo v2 on 2026-12-25)
-- Old look is back: Raleway, the steel-blue → navy gradient (#608ea3 → #042f48), #09415a cards with a white border, the "Krochet" logo in the navbar. The navbar is clear at the top and turns into a teal gradient with a white glow once you scroll.
-- The hero has the wave greeting and a typewriter. The "AI-Enabled" line is gone because of the no-AI-claims rule.
-- Moving background: `src/components/Particles.tsx` is a small canvas with no library.
-  - the old white linked net, plus cursor links and repulse
-  - mint, sand and ice tints; a click adds a dot
-  - pauses when the tab is hidden
-- One page: Hero → About → Experience → Projects → Skills → Contact.
-  - section kickers ("01 · About"), reveal on scroll, progress bar, back to top in the footer
-  - Hero: stats strip and quiet links (Résumé, GitHub, Copy email). The old CTA buttons and the desk hint text are removed.
-  - About: facts column. Experience: timeline accordion plus an education card.
-  - Projects: Live / Private badges and a highlights toggle; stack tags filter Skills.
-  - Skills: search, area filter and grouped cards.
-- Certificates are linked cards (freeCodeCamp URLs from Carl's CV, dates from site-profiles.md). All of this lives in `src/content.ts`.
-- Blender: `design/blender/desk.py` palette is now navy (desk #09415a, mat #021f30, world #042f48). The poster renders with a transparent background. `desk.glb`, `desk-poster.webp`, `cover-corelis.webp` and `cover-teachsmart.webp` were rebuilt. The PhoneAlone cover is unchanged.
-- Kept from v1:
-  - 3D hotspots that scroll to sections
-  - lazy three.js; first-load JS is 74.7 kB gzip
-  - EmailJS form with validation and honeypot
-  - copy email
-  - `.env.example`
-- Checked:
-  - `npm run build` passes and the prod preview has no console errors
-  - desktop 1024 and mobile 375, no horizontal overflow
-  - hotspots, tags → Skills, filters, accordion, highlights, form errors, cert links, mobile menu
-- Cleanup 2026-12-25: `design/demo/` and `package-lock.backup.json` deleted; build still passes.
-- Served CV replaced 2026-12-25 with the quiet CV from job-hunt `output/quiet/` (has the 3 freeCodeCamp certificate links).
+## Done recently
+- **Even project cards (cb581d2, local):** 4 projects in a 2 × 2 grid (`.projects-grid` in `src/style.css`), equal-height rows, tags/buttons/demo box in a bottom `.pfoot` wrapper (`src/components/Sections.tsx`). Venzync text trimmed. Checked at 1280/1024/768/375: no overflow, footers aligned.
+- **Demo logins (live):** `DemoLogin` block (`src/components/DemoLogin.tsx`), driven by optional `Project.demo` in `src/content.ts`.
+  - PhoneAlone: `demo@phonealone.test` / `demo12345` (ASCII @, verified in src, dist and live). Guards live in the PhoneAlone repo: profile/password locked, reviews private, hourly reset, checkout off.
+  - Venzync: `demo.owner` / `demo-owner`, `demo.manager` / `demo-manager`. Sandboxed: data stays in each visitor's browser.
+- **Venzync card (live):** 2nd in Projects, Live demo https://venzync-demo.web.app. Desk object `hot_venzync` (pill bottle + blister) in `design/blender/desk.py`; `desk.glb`, poster and all covers re-rendered, plus `cover-venzync.webp`.
+- **CoreLIS card:** 2 extra highlights; "Code is private · live demo on request" links to #contact (`demoOnRequest: true`).
+- **Build guard:** `scripts/check-public.mjs` runs after every `npm run build`. It fails on linkedin.com, vitura/canview, or any admin/owner/qa-test email in `dist/`.
+- Plans: `docs/plans/corelis-and-demo-logins.md`, `docs/plans/cards-and-corelis-demo.md` (both approved).
 
-- `project_config` cleanup 2026-12-25 (pushed, 0d2acd7): old `portfolio-content.json` and `images/portfolio_*` deleted. The 1medph files stay because 1medph-public-web fetches them, so don't make that repo private. Carl replaced the Drive CV file (id `1l1CkRoQ…`) with the new CV.
-
-- CoreLIS card + demo-login groundwork 2026-12-25 (plan `docs/plans/corelis-and-demo-logins.md`, Carl OK'd minus PhoneAlone): 2 new CoreLIS highlights, "live demo on request" → Contact; `DemoLogin` block (`src/components/DemoLogin.tsx`, driven by `Project.demo` in content.ts, no entries yet); `scripts/check-public.mjs` runs after every build and fails on linkedin.com, vitura/canview, or admin/owner/qa-test emails. Not pushed or deployed.
-
-- Venzync card 2026-12-25: second in Projects, live demo https://venzync-demo.web.app with both demo sign-ins (sandboxed, data stays in the visitor's browser). New desk object `hot_venzync` (pill bottle + blister pack, Venzync lavender) in `desk.py`; `desk.glb`, poster and all covers re-rendered (+`cover-venzync.webp`). Real store names never appear. Not pushed or deployed.
-
-- Even project cards 2026-12-25 (plan `docs/plans/cards-and-corelis-demo.md` Part 1): 2 x 2 grid (`.projects-grid`), equal-height rows, tags/buttons/demo box in a bottom `.pfoot`; Venzync text trimmed. Checked 1280/1024/768/375. CoreLIS browser-only demo is being built in its own session (`C:\Dev\Projects\corelis-demo`, Cloudflare Pages); then the CoreLIS card gets Live + 4 demo logins.
+## In progress
+- **CoreLIS public demo**, built in its own session "CoreLIS public browser-only demo" (local_b78cd64a-…) in `C:\Dev\Projects\corelis-demo`.
+  - Browser-only copy of corelis-v3 `ui-revamp`, hosted on Cloudflare Pages at `https://corelis-demo.pages.dev`.
+  - Its plan (4 phases, ~3–3.5 h) is **waiting for Carl's OK** in that session.
 
 ## Next up
-1. Done 2026-12-25: PhoneAlone demo login added (`demo@phonealone.test`, guards live in PhoneAlone: locked profile/password, private reviews, hourly reset, checkout off).
-2. CoreLIS public login: only after the 5 prerequisites in the plan (B4). Until then none.
-3. Done 2026-12-25: pushed and deployed.
-4. Optional, needs Carl's OK: scrub the old JSON from project_config git history (force-push).
+1. Carl's OK → push `revamp` + `revamp:master`, then `npm run deploy` (gh-pages; predeploy builds and runs the guard). Then confirm the live bundle name matches `dist/assets/index-*.js`.
+2. When the CoreLIS demo is live, update the CoreLIS entry in `src/content.ts`:
+   - `links: [{ label: "Live demo", url: "https://corelis-demo.pages.dev" }]` (this makes the badge Live)
+   - remove `demoOnRequest`
+   - add `demo` with 4 accounts: `demo.owner`/`demo-owner`, `demo.front`/`demo-front`, `demo.medtech`/`demo-medtech`, `demo.patho`/`demo-patho`
+   - note: "Made-up lab data that stays in your browser. Press Reset demo to start over."
+   - Use the exact values the corelis-demo session reports. Add a row to the table in `docs/plans/corelis-and-demo-logins.md`. Build, check layout, commit, deploy on Carl's OK.
+3. Optional, needs Carl's OK: scrub the old JSON from project_config git history (force-push).
 
-## Notes
-- History rewritten 2026-12-25: the Co-Authored-By Claude lines were removed from the last 5 commits and force-pushed. Commits use krochet94 only, with no attribution lines.
-- Tailwind 4 has a `collapse` utility (visibility: collapse), so the accordion class is `expand`. Don't rename it back.
-- The contact form was not test-sent (it would email Carl). Validation was tested.
-- `.env` was committed in past history (EmailJS keys, public by design). Rotating is optional.
+## Blockers / waiting on owner
+- OK to push and deploy cb581d2.
+- OK for the corelis-demo plan (answer in that session).
+
+## Decisions to remember
+- Demo logins: only dedicated least-privilege accounts with a lock + reset. An owner/admin account only when the whole demo is a throwaway sandbox (Venzync, CoreLIS demo). Never real passwords or data. GitHub Pages and git history are public forever.
+- Quiet wording: no employer names besides Candor Medical, no user counts, no real store/client names (no "Venuz", "Papot"), no AI-building claims. Only claims the code shows. Carl skipped "running in a real pharmacy".
+- Desk hotspots: `hot_<id>` empties in `desk.py` map through `deskHotspots` in `content.ts`. Rebuild with `"/c/Program Files/Blender Foundation/Blender 5.3/blender.exe" -b --factory-startup --python design/blender/desk.py`.
+- Tailwind 4 has a `collapse` utility, so the accordion class is `expand`. Don't rename it.
+- Dev preview: `.claude/launch.json` → `portfolio-dev` (5179), `portfolio-prod` (5180). Dev-only console errors (HMR WebSocket, unmount warning) are known and harmless.
+- 1medph files in project_config stay (1medph-public-web fetches them). The contact form was never test-sent. `.env` with EmailJS keys is in old history (public by design).
+- Commits: krochet94 noreply identity, no AI attribution. Push only with Carl's OK.
