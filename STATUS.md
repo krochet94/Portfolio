@@ -1,6 +1,6 @@
 # STATUS: Portfolio
 
-Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Committed as 71719b1 on `revamp`; not pushed, merged or deployed.**
+Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Live.** `revamp` fast-forwarded into `master` (2d75e03), both pushed, and deployed to gh-pages on 2026-12-25: https://krochet94.github.io/Portfolio/
 
 ## Done: v2 rebuild, old Krochet theme + new content (Carl approved demo v2 on 2026-12-25)
 - Old look is back: Raleway, the steel-blue → navy gradient (#608ea3 → #042f48), #09415a cards with a white border, the "Krochet" logo in the navbar. The navbar is clear at the top and turns into a teal gradient with a white glow once you scroll.
@@ -30,10 +30,9 @@ Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Committed as 7171
 - Demo files: `design/demo/index.html` (static mockup; can be deleted).
 
 ## Next up
-1. Carl reviews it: `npm run dev`, then open http://localhost:5179/Portfolio/ (or `portfolio-prod` after `npm run build`).
-2. On Carl's OK, merge `revamp` into `master` and push.
-3. Deploy with `npm run deploy` (gh-pages), then check the live site.
-4. Optional: the served CV (`public/Carl-Aragoncillo-Resume.pdf`) has no certificate links. The job-hunt sessions were told; replace the PDF once they render a new one.
+1. Optional: the served CV (`public/Carl-Aragoncillo-Resume.pdf`) has no certificate links. The job-hunt sessions were told; replace the PDF and run `npm run deploy` again once they render a new one.
+2. Optional: delete `design/demo/` (the approved mockup) and `package-lock.backup.json`.
+3. Optional: the `project_config` repo still holds the old content JSON and the old-CV Drive link.
 
 ## Notes
 - Tailwind 4 has a `collapse` utility (visibility: collapse), so the accordion class is `expand`. Don't rename it back.
