@@ -27,15 +27,13 @@ Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Live.** `revamp` 
   - `npm run build` passes and the prod preview has no console errors
   - desktop 1024 and mobile 375, no horizontal overflow
   - hotspots, tags → Skills, filters, accordion, highlights, form errors, cert links, mobile menu
-- Demo files: `design/demo/index.html` (static mockup; can be deleted).
+- Cleanup 2026-12-25: `design/demo/` and `package-lock.backup.json` deleted; build still passes.
 
 ## Next up
 1. Optional: the served CV (`public/Carl-Aragoncillo-Resume.pdf`) has no certificate links. The job-hunt sessions were told; replace the PDF and run `npm run deploy` again once they render a new one.
-2. Optional: delete `design/demo/` (the approved mockup) and `package-lock.backup.json`.
-3. Optional: the `project_config` repo still holds the old content JSON and the old-CV Drive link.
+2. Optional: the `project_config` repo still holds the old content JSON and the old-CV Drive link.
 
 ## Notes
 - Tailwind 4 has a `collapse` utility (visibility: collapse), so the accordion class is `expand`. Don't rename it back.
 - The contact form was not test-sent (it would email Carl). Validation was tested.
 - `.env` was committed in past history (EmailJS keys, public by design). Rotating is optional.
-- `package-lock.backup.json` is an old tracked file that can be deleted.
