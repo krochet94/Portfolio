@@ -1,6 +1,6 @@
 # STATUS: Portfolio
 
-Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Nothing committed, nothing pushed or deployed.**
+Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Committed as 71719b1 on `revamp`; not pushed, merged or deployed.**
 
 ## Done: v2 rebuild, old Krochet theme + new content (Carl approved demo v2 on 2026-12-25)
 - Old look is back: Raleway, the steel-blue → navy gradient (#608ea3 → #042f48), #09415a cards with a white border, the "Krochet" logo in the navbar. The navbar is clear at the top and turns into a teal gradient with a white glow once you scroll.
@@ -31,7 +31,7 @@ Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Nothing committed
 
 ## Next up
 1. Carl reviews it: `npm run dev`, then open http://localhost:5179/Portfolio/ (or `portfolio-prod` after `npm run build`).
-2. On Carl's OK, commit on `revamp`, merge to `master` and push.
+2. On Carl's OK, merge `revamp` into `master` and push.
 3. Deploy with `npm run deploy` (gh-pages), then check the live site.
 4. Optional: the served CV (`public/Carl-Aragoncillo-Resume.pdf`) has no certificate links. The job-hunt sessions were told; replace the PDF once they render a new one.
 
