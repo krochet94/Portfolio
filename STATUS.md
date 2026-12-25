@@ -1,6 +1,6 @@
 # STATUS: Portfolio
 
-Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Live.** `revamp` fast-forwarded into `master` (2d75e03), both pushed, and deployed to gh-pages on 2026-12-25: https://krochet94.github.io/Portfolio/
+Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2026-12-25 with the new quiet CV). `master` = `revamp` = origin at 1262b9f.
 
 ## Done: v2 rebuild, old Krochet theme + new content (Carl approved demo v2 on 2026-12-25)
 - Old look is back: Raleway, the steel-blue → navy gradient (#608ea3 → #042f48), #09415a cards with a white border, the "Krochet" logo in the navbar. The navbar is clear at the top and turns into a teal gradient with a white glow once you scroll.
@@ -34,6 +34,7 @@ Updated 2026-12-25. Branch `revamp` (from `master` b92ec47). **Live.** `revamp` 
 1. Optional: the `project_config` repo still holds the old content JSON and the old-CV Drive link.
 
 ## Notes
+- History rewritten 2026-12-25: the Co-Authored-By Claude lines were removed from the last 5 commits and force-pushed. Commits use krochet94 only, with no attribution lines.
 - Tailwind 4 has a `collapse` utility (visibility: collapse), so the accordion class is `expand`. Don't rename it back.
 - The contact form was not test-sent (it would email Carl). Validation was tested.
 - `.env` was committed in past history (EmailJS keys, public by design). Rotating is optional.
