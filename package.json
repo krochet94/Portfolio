@@ -28,7 +28,7 @@
     "deploy": "gh-pages -d dist",
     "dev": "vite",
     "preview": "vite preview",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/check-public.mjs",
     "test": "echo \"No test runner configured\""
   },
   "homepage": "https://krochet94.github.io/Portfolio/"

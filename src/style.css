@@ -845,6 +845,57 @@ footer {
   gap: 0.4rem;
   align-items: center;
 }
+.private a {
+  color: var(--color-sand);
+  font-weight: 700;
+}
+.demo {
+  margin-top: 0.4rem;
+}
+.demo-card {
+  margin-top: 0.6rem;
+  background: var(--color-card);
+  border: 1px solid #fff;
+  border-radius: 8px;
+  padding: 0.8rem 0.9rem;
+  font-size: 0.85rem;
+}
+.demo-acct + .demo-acct {
+  margin-top: 0.7rem;
+}
+.demo-field {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.35rem;
+  min-width: 0;
+}
+.demo-k {
+  color: var(--color-ice);
+  width: 4.6rem;
+  flex: none;
+}
+.demo-field code {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 0.82rem;
+}
+.demo-field button {
+  all: unset;
+  cursor: pointer;
+  color: var(--color-sand);
+  display: inline-flex;
+  padding: 0.2rem;
+}
+.demo-field button:focus-visible {
+  outline: 2px solid var(--color-sand);
+}
+.demo-note {
+  margin: 0.6rem 0 0;
+  color: var(--color-ice);
+  line-height: 1.5;
+}
 .more {
   margin-top: 2rem;
   text-align: center;

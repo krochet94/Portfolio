@@ -32,8 +32,13 @@ Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2
 
 - `project_config` cleanup 2026-12-25 (pushed, 0d2acd7): old `portfolio-content.json` and `images/portfolio_*` deleted. The 1medph files stay because 1medph-public-web fetches them, so don't make that repo private. Carl replaced the Drive CV file (id `1l1CkRoQ…`) with the new CV.
 
+- CoreLIS card + demo-login groundwork 2026-12-25 (plan `docs/plans/corelis-and-demo-logins.md`, Carl OK'd minus PhoneAlone): 2 new CoreLIS highlights, "live demo on request" → Contact; `DemoLogin` block (`src/components/DemoLogin.tsx`, driven by `Project.demo` in content.ts, no entries yet); `scripts/check-public.mjs` runs after every build and fails on linkedin.com, vitura/canview, or admin/owner/qa-test emails. Not pushed or deployed.
+
 ## Next up
-1. Nothing required. Optional, needs Carl's OK: scrub the old JSON from project_config git history (force-push).
+1. PhoneAlone demo login: waits for the PhoneAlone guards (demo-account lock + nightly reset) to be deployed, then Carl creates `demo@phonealone.test` and the entry goes in `projects[0].demo`. Never admin1/customer1.
+2. CoreLIS public login: only after the 5 prerequisites in the plan (B4). Until then none.
+3. Push + deploy this work (Carl's OK).
+4. Optional, needs Carl's OK: scrub the old JSON from project_config git history (force-push).
 
 ## Notes
 - History rewritten 2026-12-25: the Co-Authored-By Claude lines were removed from the last 5 commits and force-pushed. Commits use krochet94 only, with no attribution lines.

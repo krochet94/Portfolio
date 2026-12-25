@@ -9,6 +9,7 @@ import {
   FiX,
 } from "react-icons/fi";
 import { LuGraduationCap } from "react-icons/lu";
+import DemoLogin from "./DemoLogin";
 import { about, aboutFacts, education, experience, projects, site, skills, type Project } from "../content";
 
 /** Old-site heading: big, bold, uppercase, last word in sand. */
@@ -193,10 +194,12 @@ function ProjectCard({ p, onTag }: { p: Project; onTag: (tag: string) => void })
           ))}
           {p.links.length === 0 && (
             <span className="private">
-              <FiLock aria-hidden /> Code is private · walkthrough on request
+              <FiLock aria-hidden /> Code is private ·{" "}
+              {p.demoOnRequest ? <a href="#contact">live demo on request</a> : "walkthrough on request"}
             </span>
           )}
         </div>
+        {p.demo && <DemoLogin id={p.id} demo={p.demo} />}
       </div>
     </article>
   );

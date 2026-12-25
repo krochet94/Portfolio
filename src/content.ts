@@ -111,6 +111,18 @@ export interface Project {
   highlights: string[];
   stack: string[];
   links: { label: string; url: string }[];
+  /** Shown as "live demo on request" (links to Contact) when the code is private. */
+  demoOnRequest?: boolean;
+  /**
+   * Public demo login. Anything here is public forever (GitHub Pages + git history).
+   * Only dedicated, least-privilege demo accounts that have a lock and a reset.
+   * Never admin/owner, never a real password. See docs/plans/corelis-and-demo-logins.md.
+   */
+  demo?: DemoLogin;
+}
+export interface DemoLogin {
+  accounts: { role: string; email: string; password: string }[];
+  notes: string[];
 }
 
 export const projects: Project[] = [
@@ -149,10 +161,13 @@ export const projects: Project[] = [
       "Offline-first: works without a connection and syncs through PowerSync on SQLite.",
       "Result entry with a review-and-release step before results go out.",
       "Inventory is deducted automatically as tests run.",
+      "Released results are amended with a reason, never overwritten, and sensitive actions go to an activity log.",
+      "Permission-based roles; only result release needs sign-off.",
       "Third build (Dec 2026) after two earlier versions in Mar–Apr and Sep 2026.",
     ],
     stack: ["React 19", "TypeScript", "TanStack Router", "Tailwind CSS 4", "Electron", "Supabase", "PowerSync", "Drizzle ORM"],
     links: [],
+    demoOnRequest: true,
   },
   {
     id: "teachsmart",
