@@ -171,6 +171,7 @@ function ProjectCard({ p, onTag }: { p: Project; onTag: (tag: string) => void })
           </ul>
         </div>
 
+        <div className="pfoot">
         <div className="tags">
           {p.stack.map((t) => (
             <button key={t} type="button" className="tag" onClick={() => onTag(t)} title={`Find ${t} in my skills`}>
@@ -200,6 +201,7 @@ function ProjectCard({ p, onTag }: { p: Project; onTag: (tag: string) => void })
           )}
         </div>
         {p.demo && <DemoLogin id={p.id} demo={p.demo} />}
+        </div>
       </div>
     </article>
   );
@@ -211,7 +213,7 @@ export function Projects({ onTag }: { onTag: (tag: string) => void }) {
       <SectionTitle kicker="03 · Projects" title="PROJECTS">
         Things I've built on my own. Covers rendered in Blender. Click a stack tag to find it in Skills.
       </SectionTitle>
-      <div className="grid3">
+      <div className="grid3 projects-grid">
         {projects.map((p) => (
           <ProjectCard key={p.id} p={p} onTag={onTag} />
         ))}

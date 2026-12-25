@@ -36,6 +36,8 @@ Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2
 
 - Venzync card 2026-12-25: second in Projects, live demo https://venzync-demo.web.app with both demo sign-ins (sandboxed, data stays in the visitor's browser). New desk object `hot_venzync` (pill bottle + blister pack, Venzync lavender) in `desk.py`; `desk.glb`, poster and all covers re-rendered (+`cover-venzync.webp`). Real store names never appear. Not pushed or deployed.
 
+- Even project cards 2026-12-25 (plan `docs/plans/cards-and-corelis-demo.md` Part 1): 2 x 2 grid (`.projects-grid`), equal-height rows, tags/buttons/demo box in a bottom `.pfoot`; Venzync text trimmed. Checked 1280/1024/768/375. CoreLIS browser-only demo is being built in its own session (`C:\Dev\Projects\corelis-demo`, Cloudflare Pages); then the CoreLIS card gets Live + 4 demo logins.
+
 ## Next up
 1. Done 2026-12-25: PhoneAlone demo login added (`demo@phonealone.test`, guards live in PhoneAlone: locked profile/password, private reviews, hourly reset, checkout off).
 2. CoreLIS public login: only after the 5 prerequisites in the plan (B4). Until then none.

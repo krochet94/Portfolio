@@ -165,7 +165,7 @@ export const projects: Project[] = [
     cover: `${base}img/cover-venzync.webp`,
     accent: "#b8a6e3",
     description:
-      "A sales and stock system for small pharmacies that also runs separate bills-payment and e-wallet businesses. The store manager sells, takes deliveries and counts stock; the owner watches from the web through a dashboard, a needs-attention feed, reports and an activity log, so the store never waits on an approval. One codebase ships an offline-first Windows app and a web build.",
+      "A sales and stock system for small pharmacies that also runs bills-payment and e-wallet businesses. The manager sells, takes deliveries and counts stock; the owner follows along on the web (dashboard, needs-attention feed, reports, activity log), so the store never waits on an approval. One codebase ships an offline-first Windows app and a web build.",
     highlights: [
       "Works offline on a local SQLite database and syncs through PowerSync and Supabase.",
       "Stock changes only through a ledger; money is stored as integer centavos.",
