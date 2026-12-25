@@ -37,7 +37,7 @@ Updated 2026-12-25. **Live:** https://krochet94.github.io/Portfolio/ (deployed 2
 - Venzync card 2026-12-25: second in Projects, live demo https://venzync-demo.web.app with both demo sign-ins (sandboxed, data stays in the visitor's browser). New desk object `hot_venzync` (pill bottle + blister pack, Venzync lavender) in `desk.py`; `desk.glb`, poster and all covers re-rendered (+`cover-venzync.webp`). Real store names never appear. Not pushed or deployed.
 
 ## Next up
-1. PhoneAlone demo login: waits for the PhoneAlone guards (demo-account lock + nightly reset) to be deployed, then Carl creates `demo@phonealone.test` and the entry goes in `projects[0].demo`. Never admin1/customer1.
+1. Done 2026-12-25: PhoneAlone demo login added (`demo@phonealone.test`, guards live in PhoneAlone: locked profile/password, private reviews, hourly reset, checkout off).
 2. CoreLIS public login: only after the 5 prerequisites in the plan (B4). Until then none.
 3. Push + deploy this work (Carl's OK).
 4. Optional, needs Carl's OK: scrub the old JSON from project_config git history (force-push).

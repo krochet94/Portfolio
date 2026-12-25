@@ -147,6 +147,15 @@ export const projects: Project[] = [
       { label: "Live site", url: "https://phonealone.web.app" },
       { label: "Code", url: "https://github.com/krochet94/Phone_Alone" },
     ],
+    // Dedicated demo customer (not admin). Locked profile/password, private reviews,
+    // hourly reset, checkout off for this account. Carl made the password public on purpose.
+    demo: {
+      accounts: [{ role: "Demo customer", signIn: "demo@phonealone.test", password: "demo12345" }],
+      notes: [
+        "Browse, filter and fill a cart. Checkout, profile and password changes are off for this account.",
+        "It resets every hour, and reviews it posts stay private.",
+      ],
+    },
   },
   {
     id: "venzync",
