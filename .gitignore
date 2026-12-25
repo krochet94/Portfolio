@@ -14,3 +14,8 @@
 
 # misc
 # .env
+
+# local secrets (EmailJS keys)
+.env
+.env.*
+!.env.example

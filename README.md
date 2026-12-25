@@ -1,139 +1,29 @@
-# Portfolio Website
+# Portfolio: Carl Aragoncillo
 
-![GitHub Repo stars](https://img.shields.io/github/stars/krochet94/Portfolio?color=red&logo=github&style=for-the-badge)
-![GitHub forks](https://img.shields.io/github/forks/krochet94/Portfolio?color=red&logo=github&style=for-the-badge)
+One-page portfolio with an interactive 3D desk built in Blender. Live at https://krochet94.github.io/Portfolio/ (GitHub Pages).
 
-Personal portfolio website built with **React + TypeScript + Vite**, and deployed to **GitHub Pages**.
+## Stack
+- React 19, TypeScript, Vite 6, Tailwind CSS 4
+- three.js through @react-three/fiber and drei (the 3D desk, lazy-loaded)
+- Blender 5.3 (scene, project covers, poster)
+- EmailJS (contact form)
 
-## Tech Stack
+## Layout
+- `src/content.ts`: **all copy** (about, experience, projects, skills). Source of truth is the job-hunt master profile; keep the quiet wording (Candor Medical only).
+- `src/App.tsx`: nav, sections, footer. One page with hash anchors, no router.
+- `src/components/`: `Hero` + `DeskScene` (3D), `Sections` (About, Experience, Projects, Skills), `Contact`.
+- `design/blender/desk.py`: builds the desk and writes `public/models/desk.glb`, `public/img/desk-poster.webp` and `public/img/cover-*.webp`. Clickable objects are nodes named `hot_<id>`, mapped in `deskHotspots` in `src/content.ts`.
+- `public/Carl-Aragoncillo-Resume.pdf`: the CV the site links to.
 
-- React 19 + TypeScript
-- Vite
-- React Router
-- React Bootstrap + custom CSS
-- React Icons
-- EmailJS
-
-## Features
-
-- Multi-page layout (Home, About, Projects, Contacts)
-- Responsive UI for desktop and mobile
-- Runtime content loading from external JSON
-- Safe fallback to local default content when external content is unavailable
-- Optional runtime quote source from external API
-
-## Dynamic Runtime Content
-
-At runtime, the app attempts to load portfolio content from:
-
-- `VITE_PORTFOLIO_REPO_URL`
-
-If the URL is missing or the request fails, the app falls back to `src/content/defaultContent.ts`.
-
-The dynamic JSON can control:
-
-- Typewriter strings
-- Projects
-- Skillset
-- Tools
-- Social links
-- CV URL
-
-## Getting Started
-
-### Prerequisites
-
-- Node.js (LTS recommended)
-- npm
-
-### Install
-
-```bash
+## Commands
+```
 npm install
+npm run dev        # http://localhost:5173/Portfolio/
+npm run build      # type-check + build to dist/
+npm run preview    # serve the build
+npm run deploy     # build and push dist/ to the gh-pages branch
+"C:\Program Files\Blender Foundation\Blender 5.3\blender.exe" -b --factory-startup --python design/blender/desk.py
 ```
 
-### Environment Variables
-
-Create a `.env` file in the project root:
-
-```env
-VITE_PORTFOLIO_REPO_URL=https://raw.githubusercontent.com/krochet94/project_config/main/portfolio-content.json
-VITE_QUOTES_API_URL=https://quoteslate.vercel.app/api/quotes/random?count=50
-```
-
-Notes:
-
-- `VITE_PORTFOLIO_REPO_URL` is optional (app uses local defaults when absent/unreachable).
-- `VITE_QUOTES_API_URL` is optional (About page uses built-in fallback quotes when absent/unreachable).
-
-### Run Locally
-
-```bash
-npm run dev
-```
-
-### Build
-
-```bash
-npm run build
-```
-
-### Preview Production Build
-
-```bash
-npm run preview
-```
-
-### Serve Built Files
-
-```bash
-npm run start
-```
-
-## Deployment (GitHub Pages)
-
-This repository is configured for GitHub Pages deployment via `gh-pages`.
-
-```bash
-npm run deploy
-```
-
-Deployment-related settings:
-
-- `package.json` → `homepage: https://krochet94.github.io/Portfolio/`
-- `vite.config.ts` → `base: "/Portfolio/"`
-
-## External Content JSON Shape (Example)
-
-```json
-{
-  "typewriterStrings": ["MERN Stack Developer", "Fullstack Web Developer"],
-  "projects": [
-    {
-      "imgPath": "https://example.com/image.png",
-      "title": "Project Name",
-      "description": "Project description",
-      "ghLink": "https://github.com/user/repo",
-      "demoLink": "https://example.com",
-      "isBlog": false
-    }
-  ],
-  "skillset": [{ "icon": "DiReact", "desc": "React" }],
-  "tools": [{ "icon": "SiGithub", "desc": "GitHub" }],
-  "socialLinks": [
-    {
-      "platform": "GitHub",
-      "url": "https://github.com/krochet94",
-      "icon": "AiFillGithub"
-    }
-  ],
-  "contact": {
-    "cvUrl": "https://example.com/cv.pdf"
-  }
-}
-```
-
-You can host this JSON in any public URL (for example, a GitHub raw file) and update it without redeploying app code.
-
-
-
+## Env
+Copy `.env.example` to `.env` and fill in the EmailJS keys. Without them the form falls back to opening an email.

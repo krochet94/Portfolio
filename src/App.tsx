@@ -1,46 +1,119 @@
-import React, { useEffect, useState } from "react";
-import { BrowserRouter as Router, Navigate, Route, Routes } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Home from "./components/Home/Home";
-import About from "./components/About/About";
-import Projects from "./components/Projects/Projects";
-import Footer from "./components/Footer";
-import Contacts from "./components/Contacts/Contacts";
-import ScrollToTop from "./components/Utils/ScrollToTop";
-import "./style.css";
-import "bootstrap/dist/css/bootstrap.min.css";
+import { useEffect, useState } from "react";
+import { FiArrowUp, FiDownload } from "react-icons/fi";
+import Hero from "./components/Hero";
+import Contact from "./components/Contact";
+import Particles from "./components/Particles";
+import { About, Experience, Projects, Skills } from "./components/Sections";
+import { site } from "./content";
+import { goTo, useActiveSection, useReveal, useScroll } from "./hooks";
 
-function App() {
-  const [load, updateLoad] = useState<boolean>(true);
+const NAV = [
+  { id: "about", label: "About" },
+  { id: "experience", label: "Experience" },
+  { id: "projects", label: "Projects" },
+  { id: "skills", label: "Skills" },
+  { id: "contact", label: "Contact" },
+];
+const IDS = ["home", ...NAV.map((n) => n.id)];
 
+export default function App() {
+  const active = useActiveSection(IDS);
+  const { progress, scrolled } = useScroll();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [skillQuery, setSkillQuery] = useState("");
+  useReveal();
+
+  // a shared link like /Portfolio/#projects lands on that section
   useEffect(() => {
-    const timer = setTimeout(() => {
-      updateLoad(false);
-    }, 5000);
-
-    return () => clearTimeout(timer);
+    const id = window.location.hash.slice(1);
+    if (id) setTimeout(() => goTo(id), 300);
   }, []);
 
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  const nav = (id: string) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    setMenuOpen(false);
+    goTo(id);
+  };
+
   return (
-    <Router basename={import.meta.env.BASE_URL}>
-      <div
-        id={load ? "preloader" : "preloader-none"}
-        style={{ backgroundImage: `url(${import.meta.env.BASE_URL}img/pre.svg)` }}
-      />
-      <div className="App" id={load ? "no-scroll" : "scroll"}>
-        <Navbar />
-        <ScrollToTop />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/projects" element={<Projects />} />
-          <Route path="/about" element={<About />} />
-          <Route path="/contacts" element={<Contacts />} />
-          <Route path="*" element={<Navigate to="/" />} />
-        </Routes>
-        <Footer />
-      </div>
-    </Router>
+    <>
+      <a
+        href="#about"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-card focus:px-3 focus:py-2"
+      >
+        Skip to content
+      </a>
+      <Particles />
+
+      <header className={`site-nav ${scrolled ? "sticky" : ""} ${menuOpen ? "open" : ""}`}>
+        <a href="#home" onClick={nav("home")} aria-label="Krochet, back to top">
+          <img src={site.logo} className="logo" alt="Krochet" width={96} height={32} />
+        </a>
+        <button
+          type="button"
+          className="burger"
+          aria-label={menuOpen ? "Close menu" : "Open menu"}
+          aria-expanded={menuOpen}
+          aria-controls="nav-links"
+          onClick={() => setMenuOpen((v) => !v)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+        <nav aria-label="Sections">
+          <ul id="nav-links" className="nav-links">
+            {NAV.map((n) => (
+              <li key={n.id}>
+                <a href={`#${n.id}`} onClick={nav(n.id)} aria-current={active === n.id ? "true" : undefined}>
+                  {n.label}
+                </a>
+              </li>
+            ))}
+            <li>
+              <a className="cv-btn" href={site.cvUrl} target="_blank" rel="noopener noreferrer">
+                <FiDownload aria-hidden /> CV
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <div className="progress" style={{ width: `${progress * 100}%` }} aria-hidden />
+      </header>
+
+      <main>
+        <Hero />
+        <About />
+        <Experience />
+        <Projects
+          onTag={(tag) => {
+            setSkillQuery(tag);
+            goTo("skills");
+          }}
+        />
+        <Skills query={skillQuery} setQuery={setSkillQuery} />
+        <Contact />
+      </main>
+
+      <footer className="site-footer">
+        <p>
+          Portfolio by {site.name} · Copyright © {new Date().getFullYear()} krochet
+        </p>
+        <a
+          href="#home"
+          onClick={(e) => {
+            e.preventDefault();
+            goTo("home");
+          }}
+        >
+          <FiArrowUp aria-hidden /> Back to top
+        </a>
+      </footer>
+    </>
   );
 }
-
-export default App;
