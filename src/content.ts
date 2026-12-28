@@ -129,31 +129,35 @@ export const projects: Project[] = [
   {
     id: "phonealone",
     title: "PhoneAlone",
-    tagline: "Smartphone store, rebuilt on React 19 and Firebase",
+    tagline: "A phone store where every phone gets its own room",
     dates: "2022 – Present",
     cover: `${base}img/cover-phonealone.webp`,
     accent: "#fb7185",
     description:
-      "A full-stack smartphone store: catalog search and filters, product reviews, cart, Stripe card checkout, order history, and an admin dashboard for products, orders, users and reviews. Started as a MERN app in 2022 and rebuilt in Dec 2026, with every product shown in its own Blender-rendered room.",
+      "A smartphone store where each of the 24 phones is rendered in Blender and shown in its own colour room. Shoppers browse, review, fill a cart and track orders; admins run the store from one panel. Built on MERN in 2022, rebuilt on React 19 and Firebase in 2026.",
     highlights: [
-      "Server-side cart pricing, with the paid amount re-checked inside a Firestore transaction.",
-      "The payment id doubles as the order id, so a retry can't create a duplicate order.",
-      "Stock is reserved at purchase; deny-all Firestore rules with role checks in the API.",
-      "Lazy-loaded routes cut the main JS chunk from 685 kB to 98 kB.",
-      "API tests run on the Firebase Emulator Suite, with GitHub Actions CI.",
+      "A 360° viewer for every phone, from 12 Blender-rendered frames.",
+      "Compare up to 3 phones side by side, a \"Find my phone\" quiz, and a wishlist.",
+      "Admin panel: revenue chart, products table, reviews feed, order status stepper and users.",
+      "The read-only demo admin is enforced in the API: every write from it is refused.",
+      "Cost guards: per-IP rate limits, at most 3 instances, and a $10 billing kill switch.",
     ],
-    stack: ["React 19", "TypeScript", "Redux Toolkit", "Firebase", "Express 5", "Stripe", "Vitest"],
+    stack: ["React 19 + Vite", "Redux Toolkit", "Express 5 on Cloud Functions", "Firestore", "Firebase Auth/Hosting", "Vitest + axe", "Blender (Python)"],
     links: [
       { label: "Live site", url: "https://phonealone.web.app" },
       { label: "Code", url: "https://github.com/krochet94/Phone_Alone" },
     ],
-    // Dedicated demo customer (not admin). Locked profile/password, private reviews,
-    // hourly reset, checkout off for this account. Carl made the password public on purpose.
+    // Dedicated demo accounts. Shopper: locked profile/password, private reviews.
+    // Admin: read-only, the API refuses every write (Phone_Alone functions/src/middleware/auth.js).
+    // Both reset hourly; Carl made the password public on purpose.
     demo: {
-      accounts: [{ role: "Demo customer", signIn: "demo@phonealone.test", password: "demo12345" }],
+      accounts: [
+        { role: "Shopper", signIn: "demo@phonealone.test", password: "demo12345" },
+        { role: "Read-only admin", signIn: "demo-admin@phonealone.test", password: "demo12345" },
+      ],
       notes: [
-        "Browse, filter and fill a cart. Checkout, profile and password changes are off for this account.",
-        "It resets every hour, and reviews it posts stay private.",
+        "Or one click on the login page: Shopper demo / Admin demo.",
+        "Data resets every hour. The admin demo can look at everything but can't change anything. Checkout demo stops before payment.",
       ],
     },
   },

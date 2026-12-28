@@ -6,7 +6,7 @@ Status: plan only. No code changed. Nothing is pushed.
 
 | Project | Live demo | Demo/test accounts that exist | Safe to show publicly? |
 |---|---|---|---|
-| PhoneAlone | https://phonealone.web.app (Stripe test mode) | `admin1@phonealone.test`, `customer1@phonealone.test` (Carl's passwords) | **Only a new demo customer**, after the guards in A2 |
+| PhoneAlone (updated 2026-12-29) | https://phonealone.web.app (checkout stops before payment; Stripe not on) | `demo@phonealone.test` (shopper), `demo-admin@phonealone.test` (read-only admin), both `demo12345`; never `admin1`/`customer1` | **Yes, both demo accounts.** Shopper is locked (profile, password, private reviews); demo admin: API refuses every write (`functions/src/middleware/auth.js`). Hourly reset. Allow-listed in `scripts/check-public.mjs` |
 | CoreLIS | Staging only: https://corelis-1t3.pages.dev, shared with QA Lab | `demo.owner/front/medtech/patho` in "Demo Diagnostic Laboratory" on staging | **No, not yet** (see B) |
 | Venzync (added 2026-12-25) | https://venzync-demo.web.app: separate web-only copy, data only in the visitor's browser, Reset demo button, no server | `demo.owner`, `demo.manager` (already shown on the demo's own sign-in page) | **Yes, both.** Owner is OK here because the whole demo is a sandbox with no shared data |
 | TeachSmartSolution | No public link (Private badge) | none known | No. Keep it Private, no demo |

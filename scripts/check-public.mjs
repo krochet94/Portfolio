@@ -9,6 +9,11 @@ const rules = [
   { name: "admin/owner/QA account", re: /\b[\w.+-]*(admin|owner|qa-test)[\w.+-]*@[\w-]+\.[\w.]+/i },
 ];
 
+// Demo accounts checked to be read-only on the server. Add one only after reading its guard.
+// demo-admin@phonealone.test: the PhoneAlone API refuses every write from it
+// (Phone_Alone functions/src/middleware/auth.js, tested in functions/test/demoAdmin.test.js).
+const allow = new Set(["demo-admin@phonealone.test"]);
+
 const files = [];
 (function walk(dir) {
   for (const f of readdirSync(dir)) {
@@ -22,7 +27,7 @@ const hits = [];
 for (const file of files) {
   const text = readFileSync(file, "utf8");
   for (const r of rules) {
-    const m = text.match(r.re);
+    const m = [...text.matchAll(new RegExp(r.re.source, r.re.flags + "g"))].find((x) => !allow.has(x[0].toLowerCase()));
     if (m) hits.push(`${file}: ${r.name} (${m[0]})`);
   }
 }
