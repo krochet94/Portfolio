@@ -1,11 +1,11 @@
 # Status — Portfolio   (updated 2026-12-29)
 
-**Live:** https://krochet94.github.io/Portfolio/ (bundle `index-BvL4W5g4.js`, deployed 2026-12-25 with even cards). Branch `revamp`; origin `master` = `revamp`, all pushed.
+**Live:** https://krochet94.github.io/Portfolio/ (bundle `index-DlDRsA1N.js`, deployed 2026-12-29 with the PhoneAlone card update). Branch `revamp`; origin `master` = `revamp`, all pushed.
 
 ## Done recently
 - **Even project cards (cb581d2, live):** 4 projects in a 2 × 2 grid (`.projects-grid` in `src/style.css`), equal-height rows, tags/buttons/demo box in a bottom `.pfoot` wrapper (`src/components/Sections.tsx`). Venzync text trimmed. Checked at 1280/1024/768/375: no overflow, footers aligned.
 - **Demo logins (live):** `DemoLogin` block (`src/components/DemoLogin.tsx`), driven by optional `Project.demo` in `src/content.ts`.
-  - PhoneAlone (card rewritten 2026-12-29, committed, NOT deployed): shopper `demo@phonealone.test` + read-only admin `demo-admin@phonealone.test`, both `demo12345`. Guards in the PhoneAlone repo: shopper profile/password locked, reviews private; demo admin writes refused in the API; hourly reset; checkout stops before payment. New tagline, 5 highlights (360°, compare/quiz/wishlist, admin panel, read-only admin, cost guards), stack without TypeScript/Stripe (PhoneAlone is JS, Stripe not live).
+  - PhoneAlone (card rewritten 2026-12-29, live in bundle `index-DlDRsA1N.js`): shopper `demo@phonealone.test` + read-only admin `demo-admin@phonealone.test`, both `demo12345`. Guards in the PhoneAlone repo: shopper profile/password locked, reviews private; demo admin writes refused in the API; hourly reset; checkout stops before payment. New tagline, 5 highlights (360°, compare/quiz/wishlist, admin panel, read-only admin, cost guards), stack without TypeScript/Stripe (PhoneAlone is JS, Stripe not live).
   - Venzync: `demo.owner` / `demo-owner`, `demo.manager` / `demo-manager`. Sandboxed: data stays in each visitor's browser.
 - **Venzync card (live):** 2nd in Projects, Live demo https://venzync-demo.web.app. Desk object `hot_venzync` (pill bottle + blister) in `design/blender/desk.py`; `desk.glb`, poster and all covers re-rendered, plus `cover-venzync.webp`.
 - **CoreLIS card:** 2 extra highlights; "Code is private · live demo on request" links to #contact (`demoOnRequest: true`).
@@ -18,7 +18,6 @@
   - Its plan (4 phases, ~3–3.5 h) is **waiting for Carl's OK** in that session.
 
 ## Next up
-0. Deploy the PhoneAlone card update (on Carl's OK): push + `npm run deploy`, check live bundle shows `demo-admin@phonealone.test`.
 1. When the CoreLIS demo is live, update the CoreLIS entry in `src/content.ts`:
    - `links: [{ label: "Live demo", url: "https://corelis-demo.pages.dev" }]` (this makes the badge Live)
    - remove `demoOnRequest`
